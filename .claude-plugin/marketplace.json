@@ -1,0 +1,13 @@
+{
+  "name": "netpa-sumarios",
+  "owner": {
+    "name": "Pedro Serra"
+  },
+  "plugins": [
+    {
+      "name": "netpa-sumarios",
+      "source": "./",
+      "description": "Prepara e lança os sumários semanais no netPA (Universidade Lusófona)."
+    }
+  ]
+}

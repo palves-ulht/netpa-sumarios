@@ -1,0 +1,19 @@
+# Copie para a pasta da cadeira com o nome netpa.toml
+# (ou para uma pasta acima, se todas as cadeiras estiverem dentro da mesma,
+# ou para ~/.config/netpa/netpa.toml).
+
+# O seu utilizador do netPA (o mesmo do e-mail institucional, sem @ulusofona.pt)
+user = "pXXXX"
+
+# Ano letivo no formato do netPA: 2026/27 -> "202627"
+ano_letivo = "202627"
+
+# Opcional: limitar às aulas de uma UC (código ou nome, como aparece no netPA,
+# por exemplo "Sistemas Digitais (7)" -> uc = 7). Sem isto, lista todas as suas UCs.
+# uc = 0
+
+# Password: no Mac, NÃO a escreva aqui. Guarde-a uma vez no Keychain:
+#   security add-generic-password -s netpa -a pXXXX -w
+# Só em ambientes sem Keychain (Cowork) é que a escreve aqui. Nesse caso
+# a pasta não pode estar partilhada nem no git.
+# password = "..."

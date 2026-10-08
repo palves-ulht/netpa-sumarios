@@ -1,0 +1,7 @@
+# Configuração pessoal: pode conter a password do netPA
+netpa.toml
+config.toml
+# Sumários e estilo de cada professor ficam na pasta da cadeira, não aqui
+sumarios/
+__pycache__/
+.DS_Store

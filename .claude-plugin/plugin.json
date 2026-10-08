@@ -1,0 +1,17 @@
+{
+  "name": "netpa-sumarios",
+  "version": "0.3.0",
+  "description": "Prepara e lança os sumários semanais no netPA (Universidade Lusófona) a partir dos materiais de cada cadeira.",
+  "author": {
+    "name": "Pedro Serra"
+  },
+  "keywords": [
+    "netpa",
+    "sumarios",
+    "lusofona",
+    "aulas"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/parroz/netpa-sumarios",
+  "homepage": "https://github.com/parroz/netpa-sumarios"
+}
