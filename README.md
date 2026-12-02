@@ -10,6 +10,9 @@ Na pasta de uma cadeira, basta dizer **"preenche os sumários"**. O agente:
 3. mostra-os e **só lança depois de dizer que sim**;
 4. confirma no netPA que ficaram lançados.
 
+Também pode perguntar **"que sumários já lancei?"** ou **"que sumários faltam?"**:
+o agente mostra as aulas lançadas, com o título de cada sumário, e as que faltam.
+
 ## Instalar
 
 <details>

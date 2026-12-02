@@ -1,11 +1,13 @@
 ---
 name: preencher-sumarios
-description: Drafts and posts the weekly class summaries (sumários) to netPA, Universidade Lusófona's academic system, for the class this project belongs to. Use when the user says "preenche os sumários", "lança os sumários", "fill the sumários", "fill the summaries", "post this week's summaries", or asks what summaries are missing in netPA.
+description: Drafts, posts and checks the class summaries (sumários) in netPA, Universidade Lusófona's academic system, for the class this project belongs to. Use when the user wants to fill in or post summaries ("preenche os sumários", "lança os sumários", "fill the summaries", "post this week's summaries"), asks which summaries are missing or past the deadline ("que sumários faltam?"), or wants to see what was already posted ("que sumários já lancei?", "mostra os sumários lançados", "show the posted summaries").
 ---
 
 # Preencher sumários no netPA
 
-Post the lesson summaries for this class to netPA. The netPA work is done by a bundled script; your job is to find which lessons are open, draft good summaries from this project's materials, get the user's approval, and post.
+Post the lesson summaries for this class to netPA, or show what's already there. The netPA work is done by a bundled script; your job is to find which lessons are open, draft good summaries from this project's materials, get the user's approval, and post.
+
+If the user only wants to know what's posted or missing, do steps 1 and 2 and stop: see "Checking what's posted".
 
 Everything this skill needs ships in its own folder, the one that contains this `SKILL.md`: `scripts/sumarios.py`, `assets/` (templates for the user) and `references/` (your notes). Paths below are relative to that folder.
 
@@ -42,7 +44,7 @@ Turma prefixes: `T…` = theory (Teórica), `L…` = lab (Laboratorial), `P…` 
 For each open week and each kind of lesson, work out what was taught on that date:
 
 - Search this project for that week's materials: the semester plan / calendar (often lists lesson number → date → topic), slide decks, worksheets (fichas), quizzes. Match by date, week number or lesson number.
-- Look at what was already posted for earlier weeks: the previous `sumarios/*.toml` week files in this project, to continue the numbering and keep the style consistent. `listar --todos` shows which lessons are already posted.
+- Look at what was already posted for earlier weeks: the previous `sumarios/*.toml` week files in this project, to continue the numbering and keep the style consistent. `listar --todos` shows which lessons are already posted, with their titles.
 - If the materials don't make it clear which content went with that date, ask the user: don't guess.
 
 Style: if the project has `sumarios/estilo.md` (the teacher's own examples, rules and notes about their turmas), follow it: it overrides the defaults. Otherwise follow `references/estilo.md`, and once a few weeks are posted, offer to create `sumarios/estilo.md` from `assets/estilo.exemplo.md`.
@@ -96,6 +98,16 @@ python3 <skill folder>/scripts/sumarios.py lancar sumarios/2026-09-28.toml --con
 ```
 
 The script re-reads netPA after posting and prints `✓`/`✗` per lesson. Report that result as-is. If any `✗`, tell the user to check those lessons in netPA in the browser; do not retry blindly.
+
+## Checking what's posted
+
+```bash
+python3 <skill folder>/scripts/sumarios.py listar --todos
+```
+
+Lists every lesson of the year, posted ones included. Under each posted lesson, an indented line shows the title (resumo) posted in netPA. Summarise it for the user (by week, or by turma kind) rather than pasting the raw list, and point out lessons still "Por Lançar" or "Faltou".
+
+The script doesn't fetch the full description (texto) from netPA. If the user asks for it, look in this project's `sumarios/*.toml` week files, which hold the full text of everything posted through this skill. Lessons posted another way (netPA web, mobile app) only show their title; say so and point the user to netPA.
 
 ## Errors
 
