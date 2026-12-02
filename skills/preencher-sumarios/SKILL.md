@@ -7,7 +7,14 @@ description: Drafts and posts the weekly class summaries (sumários) to netPA, U
 
 Post the lesson summaries for this class to netPA. The netPA work is done by a bundled script; your job is to find which lessons are open, draft good summaries from this project's materials, get the user's approval, and post.
 
-Script: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/sumarios.py"`. Run it from the project folder, so it finds `netpa.toml`.
+Before each command below, resolve the plugin root in the same shell invocation (shell
+variables do not persist between separate tool calls):
+
+- **Claude Code:** `PLUGIN_ROOT="$CLAUDE_PLUGIN_ROOT"`.
+- **Copilot CLI:** it does not expose `CLAUDE_PLUGIN_ROOT` to skills. Find this skill's installed `SKILL.md`, then derive the plugin root:
+  `COPILOT_ROOT="${COPILOT_HOME:-$HOME/.copilot}"; SKILL_FILE="$(find "$COPILOT_ROOT" "$HOME/.agents" -path '*/skills/preencher-sumarios/SKILL.md' -print -quit 2>/dev/null)"; test -n "$SKILL_FILE" || { echo "Could not locate the installed netpa-sumarios skill" >&2; exit 1; }; PLUGIN_ROOT="$(cd "$(dirname "$SKILL_FILE")/../.." && pwd)"`.
+
+Run the script from the project folder, so it finds `netpa.toml`: `python3 "$PLUGIN_ROOT/scripts/sumarios.py"`.
 
 ## Hard rules
 
@@ -19,7 +26,7 @@ Script: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/sumarios.py"`. Run it from the p
 
 ### 1. Check setup
 
-Look for `netpa.toml` in the project folder (or a parent). If it's missing, stop and explain the one-time setup: copy `${CLAUDE_PLUGIN_ROOT}/netpa.exemplo.toml` into the class folder as `netpa.toml` and fill in `user`, `ano_letivo` and, optionally, `uc` for this class. You may write these yourself if the user tells you their netPA user and the UC; never write the password.
+Look for `netpa.toml` in the project folder (or a parent). If it's missing, stop and explain the one-time setup: copy `$PLUGIN_ROOT/netpa.exemplo.toml` into the class folder as `netpa.toml` and fill in `user`, `ano_letivo` and, optionally, `uc` for this class. You may write these yourself if the user tells you their netPA user and the UC; never write the password.
 
 The password:
 - **Claude Code on the user's Mac:** leave `password` out of `netpa.toml`; the script reads it from the macOS Keychain (service `netpa`). If the Keychain has no entry, the script fails at login. Ask the user to run `security add-generic-password -s netpa -a <user> -w` in their own terminal.
@@ -28,7 +35,7 @@ The password:
 ### 2. List what's open
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/sumarios.py" listar
+python3 "$PLUGIN_ROOT/scripts/sumarios.py" listar
 ```
 
 Each line is `date weekday time  UC (code) / turma  state`. "Por Lançar" lessons can be posted. If there is nothing "Por Lançar", say so (and mention any "Faltou") and stop.
@@ -43,7 +50,7 @@ For each open week and each kind of lesson, work out what was taught on that dat
 - Look at what was already posted for earlier weeks: the previous `sumarios/*.toml` week files in this project, to continue the numbering and keep the style consistent. `listar --todos` shows which lessons are already posted.
 - If the materials don't make it clear which content went with that date, ask the user — don't guess.
 
-Style: if the project has `sumarios/estilo.md` (the teacher's own examples, rules and notes about their turmas), follow it — it overrides the defaults. Otherwise follow `references/estilo.md`, and once a few weeks are posted, offer to create `sumarios/estilo.md` from `${CLAUDE_PLUGIN_ROOT}/estilo.exemplo.md`.
+Style: if the project has `sumarios/estilo.md` (the teacher's own examples, rules and notes about their turmas), follow it — it overrides the defaults. Otherwise follow `references/estilo.md`, and once a few weeks are posted, offer to create `sumarios/estilo.md` from `$PLUGIN_ROOT/estilo.exemplo.md`.
 
 Write in European Portuguese:
 - **resumo**: short title, max 100 characters.
@@ -80,7 +87,7 @@ Optional per block: `presencas = 18` (default = number enrolled, which is what t
 ### 5. Simulate and get approval
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/sumarios.py" lancar sumarios/2026-09-28.toml --simular
+python3 "$PLUGIN_ROOT/scripts/sumarios.py" lancar sumarios/2026-09-28.toml --simular
 ```
 
 Show the user, compactly: each lesson that will be posted (date, turma), and the full resumo + texto for each block. Mention lessons that are open but have no summary in the file, and any Faltou. Ask for a yes or for edits.
@@ -90,7 +97,7 @@ Show the user, compactly: each lesson that will be posted (date, turma), and the
 Only after an explicit yes:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/sumarios.py" lancar sumarios/2026-09-28.toml --confirmar
+python3 "$PLUGIN_ROOT/scripts/sumarios.py" lancar sumarios/2026-09-28.toml --confirmar
 ```
 
 The script re-reads netPA after posting and prints `✓`/`✗` per lesson. Report that result as-is. If any `✗`, tell the user to check those lessons in netPA in the browser; do not retry blindly.

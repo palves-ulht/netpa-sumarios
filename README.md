@@ -1,7 +1,7 @@
 # netpa-sumarios
 
-Plugin para o Claude (Claude Code e Cowork) que prepara e lança os sumários
-semanais no netPA da Universidade Lusófona.
+Plugin para o Claude (Claude Code e Cowork) e Copilot CLI que prepara e lança os
+sumários semanais no netPA da Universidade Lusófona.
 
 Na pasta de uma cadeira, basta dizer **"preenche os sumários"**. O Claude:
 1. vê no netPA que aulas estão por lançar;
